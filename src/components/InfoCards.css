@@ -1,0 +1,310 @@
+.party-details {
+  --navy: #022368;
+  --coral: #ff5b60;
+  --mint: #3cc8aa;
+  --teal: #14b8a0;
+  --yellow: #ffc40c;
+  --soft-line: #f0dfd5;
+
+  display: grid;
+  grid-template-columns: repeat(2, minmax(17rem, 1fr));
+  gap: clamp(1rem, 2.4vw, 1.45rem);
+  width: min(100%, 48rem);
+  margin: 0 auto;
+  padding: clamp(2.2rem, 5vw, 4rem) clamp(1rem, 4vw, 2rem) clamp(3rem, 6vw, 5rem);
+}
+
+.party-card {
+  position: relative;
+  overflow: hidden;
+  min-height: 28.5rem;
+  padding: clamp(1.55rem, 3vw, 2rem);
+  border: 0.12rem solid var(--soft-line);
+  border-radius: 1.35rem;
+  background: linear-gradient(180deg, #fffdf8 0%, #ffffff 60%, #fffaf5 100%);
+  box-shadow: 0 1.3rem 2.5rem rgba(2, 35, 104, 0.06);
+  color: var(--navy);
+  text-align: center;
+}
+
+.party-card::after {
+  position: absolute;
+  right: -3.3rem;
+  bottom: -3.7rem;
+  width: 10rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  content: '';
+  z-index: 0;
+}
+
+.party-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.party-card--date {
+  background:
+    radial-gradient(circle at 18% 12%, rgba(79, 201, 168, 0.14), transparent 10rem),
+    radial-gradient(circle at 90% 95%, rgba(255, 196, 12, 0.12), transparent 9rem),
+    linear-gradient(180deg, #fffdf8 0%, #ffffff 58%, #fffaf5 100%);
+}
+
+.party-card--date::after {
+  background: rgba(67, 211, 180, 0.11);
+}
+
+.party-card--place {
+  background:
+    radial-gradient(circle at 18% 12%, rgba(255, 196, 12, 0.14), transparent 10rem),
+    radial-gradient(circle at 92% 94%, rgba(255, 91, 96, 0.08), transparent 9rem),
+    linear-gradient(180deg, #fffdf8 0%, #ffffff 58%, #fffaf5 100%);
+}
+
+.party-card--place::after {
+  background: rgba(255, 196, 12, 0.11);
+}
+
+.party-card__icon {
+  display: grid;
+  place-items: center;
+  width: clamp(6.6rem, 14vw, 8.2rem);
+  aspect-ratio: 1;
+  margin: 0 auto 1.05rem;
+  border-radius: 50%;
+}
+
+.party-card__icon--calendar {
+  background: radial-gradient(circle, #dff7f1 0%, #dff7f1 58%, rgba(223, 247, 241, 0) 59%);
+}
+
+.party-card__icon--pin {
+  background: radial-gradient(circle, #fff3cb 0%, #fff3cb 58%, rgba(255, 243, 203, 0) 59%);
+}
+
+.party-card__eyebrow,
+.party-card__month,
+.party-card__route {
+  color: var(--navy);
+  font-size: clamp(1.05rem, 2.2vw, 1.28rem);
+  font-weight: 1000;
+  letter-spacing: 0;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.party-card__eyebrow {
+  margin: 0 0 0.45rem;
+}
+
+.party-card__day {
+  margin: 0;
+  color: var(--mint);
+  font-size: clamp(4.4rem, 9vw, 5.7rem);
+  font-weight: 1000;
+  line-height: 0.9;
+  text-shadow: 0 0.16rem 0 rgba(20, 184, 160, 0.12);
+}
+
+.party-card__month {
+  margin: 0.35rem 0 1.45rem;
+}
+
+.party-card__time,
+.party-card__route {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  min-height: 3.2rem;
+  border-radius: 999rem;
+  text-decoration: none;
+}
+
+.party-card__time {
+  min-width: min(100%, 13rem);
+  padding: 0.5rem 1.15rem;
+  background: linear-gradient(135deg, #43d3b4 0%, #32c49d 100%);
+  color: #ffffff;
+  font-size: clamp(1.15rem, 2.4vw, 1.45rem);
+  font-weight: 1000;
+  text-transform: uppercase;
+  box-shadow: inset 0 -0.15rem 0 rgba(0, 0, 0, 0.08);
+}
+
+.party-card__venue {
+  margin: 1rem auto clamp(1.7rem, 4vw, 2.4rem);
+  max-width: 18rem;
+  color: var(--navy);
+  font-size: clamp(1.18rem, 2.4vw, 1.45rem);
+  font-weight: 900;
+  line-height: 1.2;
+}
+
+.party-card__address {
+  margin: 0 0 1.55rem;
+  color: #333333;
+  font-size: clamp(1rem, 2vw, 1.18rem);
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.party-card__route {
+  width: min(100%, 15rem);
+  padding: 0.48rem 1.1rem;
+  background: linear-gradient(180deg, #ffd21f 0%, #ffba06 100%);
+  box-shadow: inset 0 -0.18rem 0 rgba(190, 132, 0, 0.18);
+}
+
+.party-card--place .party-card__route {
+  margin-top: 0.4rem;
+}
+
+.calendar-icon {
+  position: relative;
+  width: 3.5rem;
+  height: 3.35rem;
+  border: 0.35rem solid var(--teal);
+  border-radius: 0.32rem;
+  background: #ffffff;
+  box-shadow: 0 0.2rem 0 rgba(20, 184, 160, 0.12);
+}
+
+.calendar-icon::before {
+  position: absolute;
+  left: -0.35rem;
+  right: -0.35rem;
+  top: -0.35rem;
+  height: 1rem;
+  border-radius: 0.22rem 0.22rem 0 0;
+  background: var(--teal);
+  content: '';
+}
+
+.calendar-icon::after {
+  position: absolute;
+  left: 0.65rem;
+  top: 1.45rem;
+  width: 0.42rem;
+  height: 0.42rem;
+  border-radius: 50%;
+  background: var(--teal);
+  box-shadow:
+    0.85rem 0 0 var(--teal),
+    1.7rem 0 0 var(--teal),
+    0 0.85rem 0 var(--teal),
+    0.85rem 0.85rem 0 var(--teal),
+    1.7rem 0.85rem 0 var(--teal);
+  content: '';
+}
+
+.calendar-icon span::before,
+.calendar-icon span::after {
+  position: absolute;
+  top: -0.75rem;
+  width: 0.35rem;
+  height: 1rem;
+  border-radius: 999rem;
+  background: var(--teal);
+  content: '';
+  z-index: 1;
+}
+
+.calendar-icon span::before {
+  left: 0.55rem;
+}
+
+.calendar-icon span::after {
+  right: 0.55rem;
+}
+
+.pin-icon,
+.route-pin-icon {
+  position: relative;
+  display: inline-block;
+  flex: 0 0 auto;
+}
+
+.pin-icon {
+  width: 3.9rem;
+  height: 3.9rem;
+  border-radius: 50% 50% 50% 0;
+  background: var(--yellow);
+  transform: translateY(-0.15rem) rotate(-45deg);
+  box-shadow: inset -0.25rem -0.25rem 0 rgba(190, 132, 0, 0.12);
+}
+
+.pin-icon::after {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1.35rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #ffffff;
+  content: '';
+  transform: translate(-50%, -50%);
+}
+
+.clock-icon {
+  position: relative;
+  width: 1.75rem;
+  aspect-ratio: 1;
+  border: 0.22rem solid #ffffff;
+  border-radius: 50%;
+  flex: 0 0 auto;
+}
+
+.clock-icon::before,
+.clock-icon::after {
+  position: absolute;
+  left: 50%;
+  bottom: 50%;
+  width: 0.18rem;
+  border-radius: 999rem;
+  background: #ffffff;
+  content: '';
+  transform-origin: bottom center;
+}
+
+.clock-icon::before {
+  height: 0.58rem;
+  transform: translateX(-50%);
+}
+
+.clock-icon::after {
+  height: 0.48rem;
+  transform: translateX(-50%) rotate(125deg);
+}
+
+.route-pin-icon {
+  width: 1.7rem;
+  height: 1.7rem;
+  border: 0.18rem solid var(--navy);
+  border-radius: 50% 50% 50% 0;
+  transform: translateY(-0.08rem) rotate(-45deg);
+}
+
+.route-pin-icon::before {
+  position: absolute;
+  inset: 0.25rem;
+  border: 0.18rem solid var(--navy);
+  border-radius: 50%;
+  content: '';
+}
+
+.route-pin-icon + span {
+  transform: translateY(0.02rem);
+}
+
+@media (max-width: 42rem) {
+  .party-details {
+    grid-template-columns: 1fr;
+    width: min(100%, 22rem);
+    max-width: 100%;
+  }
+
+  .party-card {
+    min-height: auto;
+  }
+}
